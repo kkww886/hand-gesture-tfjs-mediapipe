@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时手势识别 - TensorFlow.js + MediaPipe</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>✋ 实时手势识别系统</h1>
+        <p>基于 TensorFlow.js 与 MediaPipe Hands 实现</p>
+
+        <div class="video-container">
+            <video id="video" width="640" height="480" autoplay></video>
+            <canvas id="canvas" width="640" height="480"></canvas>
+        </div>
+
+        <div class="result">
+            <h3>识别结果：<span id="gesture-result">等待识别...</span></h3>
+            <p>置信度：<span id="confidence">0</span></p>
+        </div>
+
+        <div class="controls">
+            <button id="start-btn">启动摄像头</button>
+            <button id="train-btn" disabled>训练新手势</button>
+            <button id="save-model-btn" disabled>保存模型</button>
+        </div>
+
+        <div class="info">
+            <h4>支持手势：</h4>
+            <ul>
+                <li>👍 点赞 (Thumbs Up)</li>
+                <li>✌️ 剪刀手 (Victory)</li>
+                <li>👌 OK手势 (OK)</li>
+                <li>👊 拳头 (Fist)</li>
+                <li>🖐️ 手掌 (Open Palm)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
